@@ -1,25 +1,18 @@
-const report = (message) => `[eleventy-plugin-robots] ${message}`
-const warn = (message) => console.log(report(message))
-const error = (message) => new Error(report(message))
+import isAbsoluteUrl from "is-absolute-url"
 
-// TODO: this is a naive algorithm that may fail for certain URL types. Use sindresorhus's is-absolute-url package instead once Eleventy 3.0 ships and becomes stable. At that point, it should be safe to migrate this package to ESM.
-const isAbsoluteUrl = (url) => {
-  try {
-    const urlObj = new URL(url)
-    return urlObj.protocol === 'http:' || urlObj.protocol === 'https:'
-  } catch (e) {
-    throw error('Invalid sitemapURL.')
-  }
-}
+export const report = (message) => `[eleventy-plugin-robots] ${message}`
+export const warn = (message) => console.log(report(message))
+export const error = (message) => new Error(report(message))
+
 
 /** @param {Omit<import("./typedefs").EleventyPluginRobotsTxtOptions, 'shouldBlockAIRobots'>} options */
-const getRobotsTxt = (options) => {
+export const getRobotsTxt = (options) => {
   const { sitemapURL, rules } = options
 
   let robotsTxt = ''
   if (sitemapURL) {
     if (!isAbsoluteUrl(sitemapURL)) {
-      throw error('sitemapURL is not an absolute URL.')
+      throw error(`"${sitemapURL}" is not an absolute URL.`)
     }
     robotsTxt += `Sitemap: ${sitemapURL}`
     if (rules?.size) {
@@ -35,7 +28,7 @@ const getRobotsTxt = (options) => {
       // Group user agents together
       userAgentGroup += userAgentsArray.map((agent) => `User-agent: ${agent}`).join('\n')
       if (!pathRules.length) {
-        throw error(`No path rules provided for user agent(s): ${userAgents.join(',')}.`)
+        throw error(`No path rules specified for user agent(s): ${userAgents.join(',')}.`)
       }
       userAgentGroup += '\n'
       // After the user agent declarations, list the path rules
@@ -56,5 +49,3 @@ const getRobotsTxt = (options) => {
 
   return robotsTxt
 }
-
-module.exports = { isAbsoluteUrl, getRobotsTxt, warn }

@@ -1,6 +1,6 @@
-const EleventyPluginRobotsTxt = require('../src/index.js')
+import EleventyPluginRobotsTxt from '../src/index.js'
 
-module.exports = (eleventyConfig) => {
+export default (eleventyConfig) => {
   /** @type {import("../src/typedefs.js").EleventyPluginRobotsTxtOptions */
   const options = {
     sitemapURL: 'https://example.com/sitemap.xml',

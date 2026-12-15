@@ -1,4 +1,4 @@
-const { warn, getRobotsTxt } = require('./utils')
+import { warn, getRobotsTxt } from './utils.js'
 
 // In-memory cache of fetched AI robots.txt user agents, to avoid fetching it multiple times
 let cachedAIDisallowRules
@@ -7,7 +7,7 @@ let cachedAIDisallowRules
  * @param {unknown} eleventyConfig
  * @param {import("./typedefs").EleventyPluginRobotsTxtOptions} options
  */
-module.exports = async (eleventyConfig, options) => {
+export default async (eleventyConfig, options) => {
   // https://www.11ty.dev/docs/plugins/#feature-testing
   if (!('addTemplate' in eleventyConfig)) {
     warn('Eleventy plugin compatibility: Virtual Templates are required for this plugin. Please use Eleventy v3.0 or newer.')

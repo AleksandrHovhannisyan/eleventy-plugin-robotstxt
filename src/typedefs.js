@@ -24,4 +24,4 @@
  * @property {Record<string, unknown>} [frontMatterOverrides] Front matter overrides to apply to the robots.txt template. By default, the plugin automatically applies {@link https://www.11ty.dev/docs/collections/#how-to-exclude-content-from-collections `eleventyExcludeFromCollections: true`} and `permalink: /robots.txt`, so you do not need to set these yourself.
  */
 
-module.exports = {}
+export default {}

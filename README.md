@@ -233,14 +233,14 @@ User-agent: Googlebot
 Disallow: /*.gif$
 ```
 
-### Disallow crawling of an entire site, but allow Mediapartners-Google
+### Disallow crawling of an entire site, but allow Google AdSense
 
 Input:
 
 ```js
 const eleventyPluginRobotsTxtOptions = {
   rules: new Map([
-    ["*", [{ disallow: "*" }]],
+    ["*", [{ disallow: "/" }]],
     ["Mediapartners-Google", [{ allow: "/" }]],
   ]),
 };
